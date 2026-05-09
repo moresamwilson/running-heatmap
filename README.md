@@ -19,22 +19,36 @@ The output is a single HTML file with six layers you can switch between:
 
 ```
 pip install -r requirements.txt
+
+# or (depending on your config)
+
+python -m pip install -r requirements.txt
 ```
 
 ## Usage
 
 1. Request your data from Strava: **Settings → My Account → Download or Delete Your Account → Download Request**
-2. Unzip the export and place the folder next to `heatmap.ipynb`
-3. Update the config cell:
+2. Unzip the export and place the folder next to `heatmap.py` / `heatmap.ipynb`
+3. Update the config inside `heatmap.py` (or `heatmap.ipynb` if using jupyter):
 
 ```python
-ACTIVITIES_DIR = "your_export_folder"   # name of the unzipped folder
+ACTIVITIES_DIR = "your_export_folder"   # name of the unzipped folder, typically "export_XXXXXXXXXX"
 ACTIVITY_TYPES = ["Run"]                # Run, Ride, Hike, Walk, ...
 DATE_FROM      = "2024-01-01"           # or None for no lower limit
 DATE_TO        = "2024-12-31"           # or None for today
 ```
 
-4. Run all cells. Map is saved to `outputs/heatmap.html`.
+4. Run directly or via jupyter notebook as per your preference
+
+```
+# run directly
+python heatmap.py
+
+# or via jupyter
+jupyter lab
+```
+
+Map is saved to `outputs/heatmap.html`.
 
 ### Home detection
 
