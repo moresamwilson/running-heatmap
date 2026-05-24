@@ -36,6 +36,10 @@ DATE_TO        = "2024-12-31"           # or None for today
 
 4. Run all cells. Map is saved to `outputs/heatmap.html`.
 
+### Localised Strava exports
+
+The notebook normalises common Strava export column names, activity names, and date strings in English, simplified/traditional Chinese, German, French, Italian, and Spanish.
+
 ### Home detection
 
 Home is auto-detected from the most common activity start point in the date range, then only activities within `RADIUS_KM` of that point are included. It's a heuristic — if you started more runs from somewhere else (work, a club) than home in that period, that location wins. Override it with `HOME_LAT` / `HOME_LON` if needed.
